@@ -2,57 +2,83 @@
 
 <img src="public/brand/qr-studio-logo.png" alt="QR Studio logo" width="96" />
 
-A browser-only QR generator with live preview, custom colors, continuous dot and finder-corner rounding, center image uploads, and PNG/SVG downloads. Built with React, TypeScript, Vite, and the `qrcode` encoder.
+[![Publish container image](https://github.com/nh-kng/my-qr-web/actions/workflows/publish-image.yaml/badge.svg)](https://github.com/nh-kng/my-qr-web/actions/workflows/publish-image.yaml)
+[![Conventional Commits](https://img.shields.io/badge/Conventional_Commits-1.0.0-f2f6fc?logo=conventionalcommits)](https://www.conventionalcommits.org/en/v1.0.0/)
 
-## Run with Docker
+Create a custom QR code in your browser: choose colors, round the dots and corners, add a center image, and download PNG or SVG. QR Studio is a static React and TypeScript app; it needs no account, database, or application backend.
+
+## Features
+
+- Live previews for website URLs and plain text, including Unicode.
+- Color palettes, custom hex colors, and separate continuous controls for dot and finder-corner rounding.
+- Center images in PNG, JPEG, or WebP, with adjustable size and removal.
+- PNG and SVG exports at 512, 1024, 2048, or 4096 pixels per side.
+- High error correction, a four-module quiet zone, and low-contrast warnings.
+- Local QR generation without uploading your text, URLs, or images.
+
+## Quick start
+
+### Published container
+
+Requires Docker. The published image targets `linux/amd64`; ARM hosts need compatible emulation or a native local build.
 
 ```sh
+docker run --rm --name qr-studio -p 127.0.0.1:8080:8080 ghcr.io/nh-kng/my-qr-web:latest
+```
+
+Open [localhost:8080](http://localhost:8080). The image is publicly pullable. Use a `sha-<commit>` tag or image digest when you need a fixed version; `latest` follows the default branch.
+
+### Build locally with Docker Compose
+
+Requires Git, Docker, and the Docker Compose plugin.
+
+```sh
+git clone https://github.com/nh-kng/my-qr-web.git
+cd my-qr-web
 docker compose up --build -d
 ```
 
-Open [localhost:8080](http://localhost:8080). Override the host port with `PORT=8090 docker compose up --build -d`. Stop with `docker compose down`.
+Open [localhost:8080](http://localhost:8080). To use another host port, run `PORT=8090 docker compose up --build -d`. Stop with `docker compose down`.
 
-The multi-stage build serves static assets with an unprivileged Nginx process. Compose binds to localhost, drops capabilities, uses a read-only filesystem with temporary storage, and prevents privilege escalation. No database or backend is needed. Use a TLS reverse proxy if exposing the app publicly.
+### Develop locally
 
-## Local development
-
-Requires Node.js 22.12 or newer.
+Requires Node.js 22.12 or newer in the Node 22 release line and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-`npm run build` checks TypeScript and generates production assets in `dist/`.
+Open the URL printed by Vite, normally [localhost:5173](http://localhost:5173). The development server binds to all interfaces; use it on a trusted network.
 
-## GitHub Container Registry
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Check TypeScript and build static assets in `dist/`. |
+| `npm run preview` | Preview the built app locally; not a production server. |
 
-The [publishing workflow](.github/workflows/publish-image.yaml) builds and pushes a Linux AMD64 image to `ghcr.io/<repository-owner>/my-qr-web` on pushes to `main`, version tags, or manual dispatch. It uses the repository's automatic `GITHUB_TOKEN` with `contents: read` and `packages: write`; no personal token is stored in the repository. All actions are pinned to commit SHAs.
+## QR quality and privacy
 
-The default branch publishes `latest` and a `sha-<commit>` tag. A version tag such as `v1.0.0` also publishes `1.0.0` and `1.0`. OCI metadata associates each image with the source repository and commit.
+Use dark QR modules on a light background and scan the exported file before sharing or printing. Decorative styles and center images can reduce readability; the app's warnings do not certify scanner compatibility. See the [usage guide](docs/usage.md) for upload limits and export behavior.
 
-```sh
-docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/<repository-owner>/my-qr-web:latest
-```
+Text, URLs, and uploaded images are processed locally and are not saved in browser storage. The interface font loads from Google Fonts, with system fonts as a fallback. Opening a destination link or sharing an exported file is separate from generating it; the file contains the encoded content and any embedded center image.
 
-GitHub creates new container packages as private by default. Public anonymous pulls require changing the package visibility to public in its GitHub package settings.
+## Documentation
 
-## QR behavior
+- [Documentation index](docs/README.md)
+- [Using the QR editor](docs/usage.md)
+- [Development and architecture](docs/development.md)
+- [Docker deployment and GHCR publishing](docs/deployment.md)
+- [Validation and historical browser results](docs/testing.md)
+- [Contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md)
+- [Security reporting](SECURITY.md)
 
-- Content is encoded locally with high (H) error correction. URLs should include `https://` or `http://`; plain text and Unicode are supported.
-- The SVG renderer reserves an exact four-module quiet zone. Export resolution never changes the encoded content.
-- Dot and finder-corner radius are adjustable continuously. Other reserved functional modules remain square to preserve their structure.
-- PNG, JPEG, and WebP uploads are limited to 5 MB, normalized to a local PNG of at most 512 pixels per side, and embedded in the exported SVG. Logos are limited to 12–24% of the symbol width, plus a small background padding.
-- Dark modules on a light background are recommended; the interface flags low contrast and inverted colors. Contrast checks are guidance, not scan certification. Logo placement and decorative styling can impair scanning. Scan the final exported code with target devices before printing or sharing it.
-- Links, text, and uploaded images are never sent to a server or saved in browser storage. Google Fonts loads the interface font; system fonts are the fallback.
+## Project status
+
+The app and public container are available from `main`. The package metadata currently declares version `1.0.0`; no Git version tag or GitHub release has been published. Changes remain under `Unreleased` in the changelog until a release is tagged.
 
 ## References
 
-- [node-qrcode API and encoding](https://github.com/soldair/node-qrcode)
-- [DENSO WAVE: four-module quiet zone](https://www.qrcode.com/en/howto/code.html)
-- [DENSO WAVE: error correction](https://www.qrcode.com/en/about/error_correction.html)
-- [DENSO WAVE: scanning problems](https://www.qrcode.com/en/howto/trouble.html)
-- [Docker multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
-- [Unprivileged Nginx image](https://github.com/nginx/docker-nginx-unprivileged)
-
-Browser testing was explicitly authorized and completed against the Docker deployment on 2026-12-15. All 11 functional and responsive checks passed; see [browser test results](BROWSER_TEST_RESULTS.md). No unit test suites were run.
+- [node-qrcode](https://github.com/soldair/node-qrcode) for QR encoding.
+- [DENSO WAVE: four-module quiet zone](https://www.qrcode.com/en/howto/code.html) and [error correction](https://www.qrcode.com/en/about/error_correction.html).
+- [Docker multi-stage builds](https://docs.docker.com/build/building/multi-stage/) and [unprivileged Nginx](https://github.com/nginx/docker-nginx-unprivileged).
