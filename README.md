@@ -1,5 +1,7 @@
 # QR Studio
 
+<img src="public/brand/qr-studio-logo.png" alt="QR Studio logo" width="96" />
+
 A browser-only QR generator with live preview, custom colors, continuous dot and finder-corner rounding, center image uploads, and PNG/SVG downloads. Built with React, TypeScript, Vite, and the `qrcode` encoder.
 
 ## Run with Docker

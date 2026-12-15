@@ -1,0 +1,7 @@
+# QR Studio logo
+
+Generated with the built-in image generation tool. The original PNG is saved at [public/brand/qr-studio-logo.png](../public/brand/qr-studio-logo.png), with transparency outside the forest-green app tile. This is a decorative brand mark, not a scannable QR code.
+
+## Generation prompt
+
+Use case: logo-brand. Create a finished, original icon-only logo for QR Studio, a web tool for designing custom QR codes with rounded dots and center images. Asset: crisp square app icon and brand mark, suitable for a website header, GitHub avatar and favicon. Composition: one centered compact symbol, large in a square canvas, with modest even transparent padding. The symbol is a deep forest-green rounded-square tile (#263529). Inside it, create a memorable geometric QR-inspired Q monogram in pale electric lime (#D5F58B): a thick softly rounded square loop with a carefully integrated short diagonal Q tail breaking its lower-right corner, paired with just a few square or rounded-square pixel modules that suggest a QR code. Strong negative space, restrained symmetry, consistent radii and stroke weight. Flat vector-like graphic design with precise clean edges, professional contemporary software identity, extremely simple and legible at 24 pixels. Absolutely no words, letters rendered as typography, slogans, mockups, extra panels, borders, texture, gradients, 3D effects, reflections, shadows, or watermark. Real transparent background outside the green tile. Deliver just one standalone logo, not a presentation sheet.
